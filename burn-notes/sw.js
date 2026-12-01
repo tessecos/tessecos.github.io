@@ -1,4 +1,4 @@
-const CACHE_NAME = 'burn-notes-v24';
+const CACHE_NAME = 'burn-notes-v25';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

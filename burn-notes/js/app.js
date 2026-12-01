@@ -1767,7 +1767,7 @@
       labels: () => t(),
       text: () => t().shareText,
       title: () => t().pageTitle,
-      image: () => 'https://tessecos.com/og/burn-notes.png',
+      image: () => 'https://tessecos.com/og/burn-notes-cover.png',
       toast: (msg) => showToast(msg)
     })
     : null;

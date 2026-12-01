@@ -1513,7 +1513,7 @@
     },
     text: function () { return t("shareText"); },
     title: function () { return t("title"); },
-    image: function () { return "https://tessecos.com/og/sky-lantern.png"; },
+    image: function () { return "https://tessecos.com/og/sky-lantern-cover.png"; },
     toast: toast
   }) : null;
   $("soundBtn").addEventListener("click", function () { Snd.toggle(); updateSoundBtn(); });
