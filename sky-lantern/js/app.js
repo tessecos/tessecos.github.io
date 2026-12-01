@@ -59,7 +59,7 @@
       creditsTitle: "音效",
       creditsReal: "烟花声：“Fireworks, Close, A (H1).wav”，作者 InspectorJ（www.jshaw.co.uk），来自 Freesound（freesound.org/s/410347），CC BY 4.0 许可。火柴与火焰声与「烧纸条」相同（Freesound CC0）。",
       creditsSynth: "烟花声由程序实时合成。火柴与火焰声与「烧纸条」相同（Freesound CC0）。",
-      farland: "更多免费小游戏 · Farland →",
+      farland: "更多免费小游戏 · Tessecos Studio →",
       offline: "已可离线使用"
     },
     en: {
@@ -104,7 +104,7 @@
       creditsTitle: "Sounds",
       creditsReal: "Fireworks: “Fireworks, Close, A (H1).wav” by InspectorJ (www.jshaw.co.uk) from Freesound (freesound.org/s/410347), licensed CC BY 4.0. Match and flame sounds as in Burn Notes (Freesound CC0).",
       creditsSynth: "Fireworks are synthesized live. Match and flame sounds as in Burn Notes (Freesound CC0).",
-      farland: "More free games · Farland →",
+      farland: "More free games · Tessecos Studio →",
       offline: "Ready to work offline"
     }
   };
@@ -1451,7 +1451,7 @@
     ctx.font = "500 " + Math.round(fs * 0.38) + "px system-ui, sans-serif";
     ctx.fillStyle = "rgba(230,225,245,0.75)";
     var d = new Date();
-    ctx.fillText(d.getFullYear() + "." + (d.getMonth() + 1) + "." + d.getDate() + "  ·  Farland", vw / 2, vh * 0.3 + fs * 0.95);
+    ctx.fillText(d.getFullYear() + "." + (d.getMonth() + 1) + "." + d.getDate() + "  ·  Tessecos Studio", vw / 2, vh * 0.3 + fs * 0.95);
     ctx.textAlign = "left"; ctx.globalAlpha = 1; ctx.shadowColor = "transparent";
   }
 
