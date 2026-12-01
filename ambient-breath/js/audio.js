@@ -1,17 +1,18 @@
 /* Ambient Breath audio.
-   Six ambient tracks are synthesized in the browser into stereo buffers whose ends are cross-faded into their
-   starts, so every loop is seamless (no files, no network, no seams). A soft bell marks breath phases, and an
+   Five ambient tracks are CC0 field recordings (assets/sounds, see CREDITS.md); brown noise is synthesized. Every
+   buffer's tail is cross-faded into its head at load time, so each loop is seamless. If a recording can't be
+   loaded, a synthesized stand-in is used instead. A soft bell marks breath phases, and an
    optional "breath bus" swells the mix on the inhale and lets it ebb on the exhale. */
 (function () {
   "use strict";
 
   var TRACKS = [
-    { id: "rain", name: "Rain", seconds: 16, level: 1.0 },
-    { id: "fire", name: "Fire", seconds: 17, level: 1.0 },
-    { id: "water", name: "Water", seconds: 26, level: 1.0 },
-    { id: "wind", name: "Wind", seconds: 22, level: 0.9 },
-    { id: "night", name: "Night", seconds: 19, level: 0.8 },
-    { id: "brown", name: "Brown Noise", seconds: 14, level: 0.85 }
+    { id: "rain", name: "Rain", seconds: 16, level: 1.5, file: "rain.mp3" },
+    { id: "fire", name: "Fire", seconds: 17, level: 1.5, file: "fire.mp3" },
+    { id: "water", name: "Water", seconds: 26, level: 1.5, file: "water.mp3" },
+    { id: "wind", name: "Wind", seconds: 22, level: 1.5, file: "wind.mp3" },
+    { id: "night", name: "Night", seconds: 19, level: 1.1, file: "night.mp3" },
+    { id: "brown", name: "Brown Noise", seconds: 14, level: 0.32 }
   ];
 
   // ---- small DSP helpers -------------------------------------------------------------------------------------
@@ -226,6 +227,32 @@
     return buf;
   }
 
+  // Recording -> seamless loop: cross-fade the last X seconds into the first X seconds (equal power).
+  function loopify(ctx, src, X) {
+    var sr = src.sampleRate, N = src.length, Xn = Math.min(Math.round(X * sr), Math.floor(N / 3)), L = N - Xn;
+    var buf = ctx.createBuffer(2, L, sr);
+    for (var c = 0; c < 2; c++) {
+      var a = src.getChannelData(Math.min(c, src.numberOfChannels - 1)), out = buf.getChannelData(c);
+      for (var i = 0; i < L; i++) out[i] = a[i];
+      for (i = 0; i < Xn; i++) {
+        var p = i / Xn;
+        out[i] = a[i] * Math.sin(p * Math.PI / 2) + a[L + i] * Math.cos(p * Math.PI / 2);
+      }
+    }
+    return buf;
+  }
+  function loadFile(ctx, t) {
+    return fetch(SOUND_DIR + t.file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (ab) {
+        return new Promise(function (resolve, reject) {
+          var pr = ctx.decodeAudioData(ab, resolve, reject);
+          if (pr && pr.then) pr.then(resolve, reject);
+        });
+      })
+      .then(function (decoded) { return loopify(ctx, decoded, 2); });
+  }
+  var SOUND_DIR = (document.currentScript && document.currentScript.src ? new URL("../assets/sounds/", document.currentScript.src).href : "assets/sounds/");
+
   // ---- engine ---------------------------------------------------------------------------------------------------
   var CHIME = { in: 523.25, in2: 659.25, hold: 392.0, out: 329.63 };
 
@@ -280,10 +307,10 @@
     if (this.busy || !this.queue.length) return;
     this.busy = true;
     var self = this;
-    setTimeout(function () {
-      var id = self.queue.shift(), t = TRACKS.filter(function (x) { return x.id === id; })[0], ctx = self.ctx;
+    var id = self.queue.shift(), t = TRACKS.filter(function (x) { return x.id === id; })[0], ctx = self.ctx;
+    function play(buf) {
       try {
-        var buf = renderLoop(ctx, t), src = ctx.createBufferSource(), g = ctx.createGain();
+        var src = ctx.createBufferSource(), g = ctx.createGain();
         src.buffer = buf; src.loop = true;
         g.gain.value = 0; src.connect(g); g.connect(self.breath);
         src.start(ctx.currentTime + 0.02, Math.random() * buf.duration * 0.9);
@@ -292,7 +319,10 @@
       } catch (e) { /* audio unavailable: stay silent */ }
       self.busy = false;
       self.pump();
-    }, 30);
+    }
+    function synth() { setTimeout(function () { var b = null; try { b = renderLoop(ctx, t); } catch (e) {} if (b) play(b); else { self.busy = false; self.pump(); } }, 30); }
+    if (t.file && window.fetch) loadFile(ctx, t).then(play, synth);
+    else synth();
   };
 
   Engine.prototype.setMuted = function (m) {

@@ -1,5 +1,5 @@
 /* Ambient Breath service worker: keeps the app working offline. Bump VERSION when files change. */
-var VERSION = "ambient-breath-v1";
+var VERSION = "ambient-breath-v2";
 var SHELL = [
   "./",
   "./css/app.css",
@@ -43,7 +43,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  // Stale-while-revalidate for scripts, styles and icons.
+  // Stale-while-revalidate for scripts, styles, icons and the sound files (cached once played).
   event.respondWith(caches.open(VERSION).then(function (cache) {
     return cache.match(req, { ignoreSearch: true }).then(function (hit) {
       var net = fetch(req).then(function (res) {
