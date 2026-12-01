@@ -40,7 +40,7 @@
       videoNoRec: 'This browser can\u2019t record video. Try a recent Chrome or Safari.',
       videoFail: 'The video couldn\u2019t be recorded.',
       videoInfo: (sec, mb, fmt) => `Video ${sec} s · ${mb} MB · ${fmt} · stays on this device`,
-      shareVideo: 'Share video',
+      shareBtn: 'Share',
       shareLink: 'Share link',
       copyLink: 'Copy link',
       copied: 'Link copied',
@@ -133,7 +133,7 @@
       videoNoRec: '这个浏览器不支持录制视频，换用新版 Chrome 或 Safari 试试。',
       videoFail: '视频没有录制成功。',
       videoInfo: (sec, mb, fmt) => `视频 ${sec} 秒 · ${mb} MB · ${fmt} · 仅保存在本机`,
-      shareVideo: '分享视频',
+      shareBtn: '分享',
       shareLink: '分享链接',
       copyLink: '复制链接',
       copied: '链接已复制',
@@ -1767,7 +1767,7 @@
       labels: () => t(),
       text: () => t().shareText,
       title: () => t().pageTitle,
-      file: currentShareFile,
+      image: () => 'https://tessecos.com/og/burn-notes.png',
       toast: (msg) => showToast(msg)
     })
     : null;

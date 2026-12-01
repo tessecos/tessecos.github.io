@@ -32,7 +32,7 @@
       hintWarm: "热气正在充满孔明灯……",
       hintFly: "去吧，带着心愿飞向夜空",
       again: "再放飞一盏", download: "下载刚才的视频", share: "保存 / 分享视频",
-      shareVideo: "分享视频", shareLink: "分享链接", copyLink: "复制链接", copied: "链接已复制", copyFail: "没能复制链接",
+      shareBtn: "分享", shareLink: "分享链接", copyLink: "复制链接", copied: "链接已复制", copyFail: "没能复制链接",
       shareFail: "分享没有成功，可以先复制链接。",
       appHint: "把链接发给朋友，一起来放灯吧。",
       shareText: "我放飞了一盏写着心愿的孔明灯，你也来放一盏吧：",
@@ -77,7 +77,7 @@
       hintWarm: "The lantern is filling with hot air…",
       hintFly: "There it goes, carrying your wish",
       again: "Release another", download: "Download the video", share: "Save / share the video",
-      shareVideo: "Share video", shareLink: "Share link", copyLink: "Copy link", copied: "Link copied", copyFail: "Couldn’t copy the link",
+      shareBtn: "Share", shareLink: "Share link", copyLink: "Copy link", copied: "Link copied", copyFail: "Couldn’t copy the link",
       shareFail: "Sharing didn’t work. Copy the link instead.",
       appHint: "Send the link to a friend so they can release a lantern too.",
       shareText: "I sent a wish up into the night sky on a paper lantern. Release one too:",
@@ -1508,12 +1508,12 @@
   var sharePanel = window.FarlandShare ? window.FarlandShare.mount($("shareSlot"), {
     url: "https://tessecos.com/sky-lantern/",
     labels: function () {
-      return { shareVideo: t("shareVideo"), shareLink: t("shareLink"), copyLink: t("copyLink"), copied: t("copied"),
+      return { shareBtn: t("shareBtn"), shareLink: t("shareLink"), copyLink: t("copyLink"), copied: t("copied"),
         copyFail: t("copyFail"), shareFail: t("shareFail"), appHint: t("appHint") };
     },
     text: function () { return t("shareText"); },
     title: function () { return t("title"); },
-    file: currentShareFile,
+    image: function () { return "https://tessecos.com/og/sky-lantern.png"; },
     toast: toast
   }) : null;
   $("soundBtn").addEventListener("click", function () { Snd.toggle(); updateSoundBtn(); });
