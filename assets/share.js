@@ -2,7 +2,7 @@
    - "Copy link": one tap copies the page URL and shows the "copied" toast.
    - "Share": the browser's native Web Share API (iOS / Android share sheet: Messages, AirDrop, WhatsApp, Instagram…).
    - Where navigator.share is missing (most desktop browsers) the panel falls back to plain share links for
-     X, Facebook, WhatsApp, Messenger, Reddit and Pinterest, opened in a new tab only when tapped.
+     X, Facebook, WhatsApp, Reddit and Pinterest, opened in a new tab only when tapped.
    No third-party scripts, no requests until the person taps a target.
 
    FarlandShare.mount(container, {
@@ -30,7 +30,6 @@
     { id: "x", name: "X", href: function (u, t) { return "https://twitter.com/intent/tweet?text=" + e(t) + "&url=" + e(u); } },
     { id: "facebook", name: "Facebook", href: function (u) { return "https://www.facebook.com/sharer/sharer.php?u=" + e(u); } },
     { id: "whatsapp", name: "WhatsApp", href: function (u, t) { return "https://wa.me/?text=" + e(t + " " + u); } },
-    { id: "messenger", name: "Messenger", href: function (u) { return "https://www.facebook.com/dialog/send?app_id=291494419107518&link=" + e(u) + "&redirect_uri=" + e(u); } },
     { id: "reddit", name: "Reddit", href: function (u, t) { return "https://www.reddit.com/submit?url=" + e(u) + "&title=" + e(t); } },
     { id: "pinterest", name: "Pinterest", href: function (u, t, img) { return "https://www.pinterest.com/pin/create/button/?url=" + e(u) + "&description=" + e(t) + (img ? "&media=" + e(img) : ""); } }
   ];
