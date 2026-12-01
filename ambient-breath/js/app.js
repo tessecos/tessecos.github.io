@@ -343,8 +343,25 @@
     return sc.name + " · " + mode + (mix.length ? " · " + mix.join(", ") : "") + (S.link ? " · sound breathes with you" : "");
   }
 
+  // Full screen hides the browser's address bar and tabs (Fullscreen API; not offered by iPhone Safari,
+  // where "Add to Home Screen" gives the same chrome-free view).
+  var docEl = document.documentElement;
+  var fsReq = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+  var fsExit = document.exitFullscreen || document.webkitExitFullscreen;
+  function fsActive() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function enterFs() {
+    if (!fsReq || fsActive() || matchMedia("(display-mode: standalone)").matches) return;
+    try { var r = fsReq.call(docEl, { navigationUI: "hide" }); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+  }
+  function toggleFs() {
+    if (fsActive()) { try { var r = fsExit.call(document); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+    else enterFs();
+  }
+  function syncFs() { $("fsBtn").setAttribute("aria-pressed", fsActive()); $("fsBtn").querySelector("span").textContent = fsActive() ? "Exit full" : "Full screen"; }
+
   function begin() {
     if (started) return;
+    enterFs();
     audio.muted = false;
     pushVolumes();
     audio.start();
@@ -403,6 +420,12 @@
       if (S.chime && started) audio.chime("hold", audio.now() + 0.05);
     });
     $("muteBtn").addEventListener("click", function () { audio.setMuted(!audio.muted); sync(); });
+    if (fsReq && !matchMedia("(display-mode: standalone)").matches) {
+      $("fsBtn").hidden = false;
+      $("fsBtn").addEventListener("click", toggleFs);
+      document.addEventListener("fullscreenchange", syncFs);
+      document.addEventListener("webkitfullscreenchange", syncFs);
+    }
     $("shareBtn").addEventListener("click", share);
     $("learnBtn").addEventListener("click", function () { closeP(); $("learn").hidden = false; $("learnClose").focus(); });
     $("startLearn").addEventListener("click", function () { $("learn").hidden = false; $("learnClose").focus(); });

@@ -83,6 +83,9 @@ body.idle .guide { bottom: calc(env(safe-area-inset-bottom) + 72px); transition:
 .tb:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
 .tb[aria-expanded="true"] { color: var(--ink); background: rgba(255, 255, 255, 0.12); }
 .tb.toggle[aria-pressed="true"] { color: var(--accent); }
+#fsBtn .fs-out { display: none; }
+#fsBtn[aria-pressed="true"] .fs-out { display: inline; }
+#fsBtn[aria-pressed="true"] .fs-in { display: none; }
 #muteBtn .cross { display: none; }
 #muteBtn[aria-pressed="true"] { color: #ffb4a8; }
 #muteBtn[aria-pressed="true"] .cross { display: inline; }
