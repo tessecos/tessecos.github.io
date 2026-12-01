@@ -1,5 +1,5 @@
 /* Sky Lanterns service worker: keeps the app working offline. Bump VERSION when files change. */
-var VERSION = "sky-lantern-v3";
+var VERSION = "sky-lantern-v4";
 var SHELL = [
   "./",
   "./css/app.css",

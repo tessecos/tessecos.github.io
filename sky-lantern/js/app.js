@@ -33,8 +33,8 @@
       hintFly: "去吧，带着心愿飞向夜空",
       again: "再放飞一盏", download: "下载刚才的视频", share: "保存 / 分享视频",
       shareVideo: "分享视频", shareLink: "分享链接", copyLink: "复制链接", copied: "链接已复制", copyFail: "没能复制链接",
-      shareFail: "分享没有成功，可以先下载视频。",
-      appHint: "抖音、小红书、Instagram、TikTok、微信：下载视频后在 App 里发布即可。",
+      shareFail: "分享没有成功，可以先复制链接。",
+      appHint: "把链接发给朋友，一起来放灯吧。",
       shareText: "我放飞了一盏写着心愿的孔明灯，你也来放一盏吧：",
       making: "视频生成中……", noRec: "这个浏览器不支持录制视频，换用新版 Chrome 或 Safari 试试。",
       recFail: "视频没有录制成功。",
@@ -44,18 +44,18 @@
       lines: ["心愿已经飞上夜空了", "愿你所念，皆有回响", "灯火会替你记得", "愿望，正在路上",
         "满天灯火，一盏是你的", "愿此去平安，愿所求皆得"],
       caption: "愿 所 念 皆 成",
-      about: "在孔明灯上写下心愿、画上喜欢的图案，划一根火柴点亮灯底的燃料，看它带着热气缓缓升起，和满天的孔明灯、烟花一起飞向夜空。整个过程会自动录成视频，最后可以下载保存。",
+      about: "在孔明灯上写下心愿、画上喜欢的图案，划一根火柴点亮灯底的燃料，看它带着热气缓缓升起，和满天的孔明灯、烟花一起飞向夜空。",
       howTitle: "怎么玩",
       how1: "在孔明灯的灯纸上用手指或鼠标写字、画画。上方可以换灯纸颜色、墨色和笔粗细。",
       how2: "按住火柴盒里的火柴，在顶部深色的磷面上快速划一下，把火柴划着。",
       how3: "把燃着的火柴移到灯底中间的燃料块上，停一会儿就能点燃。",
-      how4: "孔明灯升空后，满天灯火和烟花会一起放飞。结束后可以下载刚才的视频，或再放飞一盏。",
+      how4: "孔明灯升空后，满天灯火和烟花会一起放飞。结束后可以再放飞一盏。",
       installTitle: "安装到桌面 / 主屏幕",
       installChrome: "在 Chrome、Edge 或安卓浏览器中点上方的「安装」按钮，或在浏览器菜单里选「安装应用 / 添加到主屏幕」。安装后可以离线使用。",
       installIOS: "在 iPhone / iPad 的 Safari 中点底部的「分享」按钮，再选「添加到主屏幕」。安装后可以离线使用。",
       installDone: "已经安装好了，可以离线使用。",
       privacyTitle: "隐私",
-      privacyLong: "你写的心愿和录下的视频只在这台设备上，不会上传到任何地方。只会记下你放飞过几盏灯。",
+      privacyLong: "你写的心愿只在这台设备上，不会上传到任何地方。只会记下你放飞过几盏灯。",
       creditsTitle: "音效",
       creditsReal: "烟花声：“Fireworks, Close, A (H1).wav”，作者 InspectorJ（www.jshaw.co.uk），来自 Freesound（freesound.org/s/410347），CC BY 4.0 许可。火柴与火焰声与「烧纸条」相同（Freesound CC0）。",
       creditsSynth: "烟花声由程序实时合成。火柴与火焰声与「烧纸条」相同（Freesound CC0）。",
@@ -78,8 +78,8 @@
       hintFly: "There it goes, carrying your wish",
       again: "Release another", download: "Download the video", share: "Save / share the video",
       shareVideo: "Share video", shareLink: "Share link", copyLink: "Copy link", copied: "Link copied", copyFail: "Couldn’t copy the link",
-      shareFail: "Sharing didn’t work. Download the video instead.",
-      appHint: "Douyin, TikTok, Xiaohongshu, Instagram, WeChat: download the video, then post it in the app.",
+      shareFail: "Sharing didn’t work. Copy the link instead.",
+      appHint: "Send the link to a friend so they can release a lantern too.",
       shareText: "I sent a wish up into the night sky on a paper lantern. Release one too:",
       making: "Making your video…", noRec: "This browser can't record video. Try a recent Chrome or Safari.",
       recFail: "The video couldn't be recorded.",
@@ -89,18 +89,18 @@
       lines: ["Your wish is in the sky now", "May what you wish for find you", "The lights will remember it for you",
         "Your wish is on its way", "One of these lights is yours", "Safe travels, little light"],
       caption: "May your wish come true",
-      about: "Write a wish or draw on a paper sky lantern, strike a match to light its fuel, and watch it rise into a night sky full of lanterns and fireworks. The whole moment is recorded as a video you can download at the end.",
+      about: "Write a wish or draw on a paper sky lantern, strike a match to light its fuel, and watch it rise into a night sky full of lanterns and fireworks.",
       howTitle: "How to play",
       how1: "Write or draw on the lantern with your finger or mouse. Change the paper, ink and brush at the top.",
       how2: "Hold the match in the box and swipe it fast across the dark striker on top to light it.",
       how3: "Bring the lit match to the fuel cell under the lantern and hold it there for a moment.",
-      how4: "Once it rises, the whole sky releases lanterns with fireworks. Then download the video or release another.",
+      how4: "Once it rises, the whole sky releases lanterns with fireworks. Then release another.",
       installTitle: "Install on your device",
       installChrome: "In Chrome, Edge or on Android tap Install at the top, or choose “Install app / Add to Home screen” in the browser menu. Once installed it works offline.",
       installIOS: "On iPhone or iPad, tap Share in Safari, then “Add to Home Screen”. Once installed it works offline.",
       installDone: "Installed. It works offline.",
       privacyTitle: "Privacy",
-      privacyLong: "Your wish and the recorded video stay on this device and are never uploaded. Only the number of lanterns you've released is remembered.",
+      privacyLong: "Your wish stays on this device and are never uploaded. Only the number of lanterns you've released is remembered.",
       creditsTitle: "Sounds",
       creditsReal: "Fireworks: “Fireworks, Close, A (H1).wav” by InspectorJ (www.jshaw.co.uk) from Freesound (freesound.org/s/410347), licensed CC BY 4.0. Match and flame sounds as in Burn Notes (Freesound CC0).",
       creditsSynth: "Fireworks are synthesized live. Match and flame sounds as in Burn Notes (Freesound CC0).",
@@ -324,7 +324,7 @@
   var Rec = {
     mr: null, chunks: [], mime: "", ext: "webm", blob: null, url: "", startedAt: 0, duration: 0, state: "idle",
     supported: function () {
-      return !!(window.MediaRecorder && cv.captureStream);
+      return false; // video feature removed
     },
     pickMime: function () {
       // H.264/AAC MP4 plays everywhere (iPhone Photos included), so it comes first. Plain "video/mp4" is only
@@ -1232,6 +1232,9 @@
   function updateResult() {
     if (sharePanel) sharePanel.update();
     if ($("result").hidden) return;
+    $("dlBtn").hidden = true; $("rNote").hidden = true; return;
+  }
+  function updateResultLegacy() {
     var btn = $("dlBtn"), note = $("rNote"), label = $("dlLabel");
     var canShare = false;
     if (Rec.state === "done" && Rec.blob && isMobile && navigator.canShare) {

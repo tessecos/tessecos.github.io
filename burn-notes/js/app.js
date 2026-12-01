@@ -8,7 +8,7 @@
       pageTitle: 'Burn Notes · Write it down, burn it away',
       brandTitle: 'Burn Notes',
       privacyLabel: 'Zero-Trace',
-      privacyTitle: 'Everything stays on this device and is wiped from memory once burned. The burn video is kept only in this tab until you download it or take another sheet. Nothing is ever uploaded.',
+      privacyTitle: 'Everything stays on this device and is wiped from memory once burned. Nothing is ever uploaded.',
       langSwitch: '中文',
       installLabel: 'Install',
       doneWriting: 'Done',
@@ -45,8 +45,8 @@
       copyLink: 'Copy link',
       copied: 'Link copied',
       copyFail: 'Couldn’t copy the link',
-      shareFail: 'Sharing didn’t work. Download the video instead.',
-      appHint: 'Douyin, TikTok, Xiaohongshu, Instagram, WeChat: download the video, then post it in the app.',
+      shareFail: 'Sharing didn’t work. Copy the link instead.',
+      appHint: 'Send the link to a friend so they can burn a note too.',
       shareText: 'I wrote it down and burned it to ash. Try Burn Notes:',
       sleeveText: 'MATCH',
       strikerWatermark: 'STRIKE HERE',
@@ -101,7 +101,7 @@
       pageTitle: '焚笺 · Burn Notes',
       brandTitle: '焚笺',
       privacyLabel: '本地无痕',
-      privacyTitle: '所有内容只留在本机，焚毁后彻底清零；焚烧视频只保存在当前页面，下载或再取一张纸后即清除，无任何网络上传',
+      privacyTitle: '所有内容只留在本机，焚毁后彻底清零；无任何网络上传',
       langSwitch: 'EN',
       installLabel: '安装',
       doneWriting: '完成',
@@ -138,8 +138,8 @@
       copyLink: '复制链接',
       copied: '链接已复制',
       copyFail: '没能复制链接',
-      shareFail: '分享没有成功，可以先下载视频。',
-      appHint: '抖音、小红书、Instagram、TikTok、微信：下载视频后在 App 里发布即可。',
+      shareFail: '分享没有成功，可以先复制链接。',
+      appHint: '把链接发给朋友，让他也来烧一张。',
       shareText: '把心事写下来，亲手烧成了灰烬。试试「焚笺」：',
       sleeveText: '火柴',
       strikerWatermark: '擦火磷面',
@@ -649,7 +649,7 @@
     undoBtn.textContent = dict.undoBtn;
     clearDrawBtn.textContent = dict.clearBtn;
     tuckBtn.textContent = dict.tuckBtn;
-    releaseSub.textContent = Rec.supported() ? dict.releaseSubVideo : dict.releaseSub;
+    releaseSub.textContent = dict.releaseSub;
     newNoteLabel.textContent = dict.newNote;
     recLabelEl.textContent = dict.recLabel;
     sleeveTextEl.textContent = dict.sleeveText;
@@ -1466,7 +1466,7 @@
     mr: null, stream: null, chunks: [], mime: '', ext: 'webm', blob: null, url: '',
     startedAt: 0, duration: 0, state: 'idle', noteSnap: null, quoteAt: 0, stopTimer: 0, view: null,
     supported() {
-      return !!(window.MediaRecorder && recCanvas.captureStream);
+      return false; // burn video feature removed
     },
     pickMime() {
       // H.264/AAC MP4 plays everywhere (iPhone Photos included), so it comes first. Plain "video/mp4" is only
@@ -1728,12 +1728,11 @@
     const dict = t();
     videoBtn.hidden = true;
     videoNote.hidden = true;
+    return;
+  }
+  function updateVideoUILegacy() {
+    const dict = t();
     if (state !== 'released' || afterBurn.hidden) return;
-    videoNote.hidden = false;
-    if (!Rec.supported()) {
-      videoNote.textContent = dict.videoNoRec;
-      return;
-    }
     let canShare = false;
     if (Rec.state === 'done' && Rec.blob && isIOSDevice() && navigator.canShare) {
       try { canShare = navigator.canShare({ files: [new File([Rec.blob], 'x.' + Rec.ext, { type: Rec.blob.type })] }); } catch (_) {}

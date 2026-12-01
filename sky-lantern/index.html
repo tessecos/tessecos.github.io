@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>放飞孔明灯 · Sky Lanterns</title>
-  <meta name="description" content="在孔明灯上写下心愿、画上图案，划一根火柴点亮它，看它和满天的孔明灯、烟花一起飞向夜空，还能保存成视频。免费、离线可用。 Write a wish on a sky lantern, light it with a match and release it into a sky full of lanterns and fireworks.">
+  <meta name="description" content="在孔明灯上写下心愿、画上图案，划一根火柴点亮它，看它和满天的孔明灯、烟花一起飞向夜空。免费、离线可用。 Write a wish on a sky lantern, light it with a match and release it into a sky full of lanterns and fireworks.">
   <meta name="theme-color" content="#0a0d1f">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
@@ -20,7 +20,7 @@
   <meta property="og:description" content="写下心愿，点亮孔明灯，让它和满天灯火、烟花一起飞走。">
   <meta property="og:image" content="https://tessecos.com/sky-lantern/icons/icon-512.png">
   <link rel="stylesheet" href="./css/app.css?v=38d00e3a8f">
-<!-- farland:seo --><link rel="canonical" href="https://tessecos.com/sky-lantern/"><meta property="og:url" content="https://tessecos.com/sky-lantern/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Sky Lanterns – Play Free Online · Tessecos Studio"><meta name="twitter:description" content="An installable wish-making app (not a game): write a wish or draw on a paper sky lantern, strike a match to light its fuel, and watch it rise into a night sky full of lanterns and fireworks. The whole moment is recorded as a video you can download at the end."><meta name="twitter:image" content="https://tessecos.com/og/sky-lantern.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sky Lanterns","alternateName":"放飞孔明灯","description":"An installable wish-making app (not a game): write a wish or draw on a paper sky lantern, strike a match to light its fuel, and watch it rise into a night sky full of lanterns and fireworks. The whole moment is recorded as a video you can download at the end.","url":"https://tessecos.com/sky-lantern/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["en","zh-Hans"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://tessecos.com/#org","name":"Tessecos Studio","url":"https://tessecos.com/","logo":"https://tessecos.com/og/farland-icon.png","email":"tessecos@gmail.com"},"datePublished":"2026-12-01","keywords":"tool, app, wish, lantern, fireworks, relax, drawing","image":"https://tessecos.com/og/sky-lantern.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tessecos Studio","item":"https://tessecos.com/"},{"@type":"ListItem","position":2,"name":"Sky Lanterns","item":"https://tessecos.com/sky-lantern/"}]}</script><!-- /farland:seo -->
+<!-- farland:seo --><link rel="canonical" href="https://tessecos.com/sky-lantern/"><meta property="og:url" content="https://tessecos.com/sky-lantern/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Sky Lanterns – Play Free Online · Tessecos Studio"><meta name="twitter:description" content="An installable wish-making app (not a game): write a wish or draw on a paper sky lantern, strike a match to light its fuel, and watch it rise into a night sky full of lanterns and fireworks."><meta name="twitter:image" content="https://tessecos.com/og/sky-lantern.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sky Lanterns","alternateName":"放飞孔明灯","description":"An installable wish-making app (not a game): write a wish or draw on a paper sky lantern, strike a match to light its fuel, and watch it rise into a night sky full of lanterns and fireworks.","url":"https://tessecos.com/sky-lantern/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["en","zh-Hans"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://tessecos.com/#org","name":"Tessecos Studio","url":"https://tessecos.com/","logo":"https://tessecos.com/og/farland-icon.png","email":"tessecos@gmail.com"},"datePublished":"2026-12-01","keywords":"tool, app, wish, lantern, fireworks, relax, drawing","image":"https://tessecos.com/og/sky-lantern.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tessecos Studio","item":"https://tessecos.com/"},{"@type":"ListItem","position":2,"name":"Sky Lanterns","item":"https://tessecos.com/sky-lantern/"}]}</script><!-- /farland:seo -->
 </head>
 <body>
   <canvas id="scene" aria-label="孔明灯"></canvas>
@@ -64,7 +64,7 @@
     <div class="card">
       <p class="r-line" id="rLine"></p>
       <p class="r-sub" id="rSub"></p>
-      <button type="button" class="btn primary" id="dlBtn">
+      <button type="button" class="btn primary" id="dlBtn" hidden>
         <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
         <span id="dlLabel" data-i18n="download">下载刚才的视频</span>
       </button>
@@ -103,6 +103,6 @@
 
   <script src="/assets/store.js?v=9475aa249c" defer></script>
   <script src="/assets/share.js?v=2888370140"></script>
-  <script src="./js/app.js?v=ts20261201"></script>
+  <script src="./js/app.js?v=ts20261202"></script>
 </body>
 </html>
