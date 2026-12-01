@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="52%" cy="56%" r="65%">
+      <stop offset="0%" stop-color="#3c1b0c"/>
+      <stop offset="55%" stop-color="#17100b"/>
+      <stop offset="100%" stop-color="#0b0907"/>
+    </radialGradient>
+    <radialGradient id="parchment" cx="46%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#e8d4ad"/>
+      <stop offset="62%" stop-color="#cdb080"/>
+      <stop offset="100%" stop-color="#9e7845"/>
+    </radialGradient>
+    <linearGradient id="flameOuter" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#ff4d00"/>
+      <stop offset="55%" stop-color="#ff8c1a"/>
+      <stop offset="100%" stop-color="#ffd56b" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="flameInner" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="68%" stop-color="#ffc247"/>
+      <stop offset="100%" stop-color="#ff6a00" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- Antique deckled parchment with burning bottom-right corner -->
+  <g transform="rotate(-4 246 218)">
+    <path d="M126 68 L174 65 L228 69 L286 66 L348 70 L368 72 L366 146 L370 218 L364 252 C340 258 318 278 294 294 C266 312 242 320 216 346 C194 368 168 372 128 370 L122 308 L126 232 L121 154 Z" fill="url(#parchment)"/>
+    <!-- Sepia calligraphic ink lines -->
+    <line x1="154" y1="126" x2="322" y2="126" stroke="#3c2411" stroke-width="7" stroke-linecap="round" opacity="0.58"/>
+    <line x1="154" y1="164" x2="304" y2="164" stroke="#3c2411" stroke-width="7" stroke-linecap="round" opacity="0.52"/>
+    <line x1="154" y1="202" x2="266" y2="202" stroke="#3c2411" stroke-width="7" stroke-linecap="round" opacity="0.44"/>
+    <!-- Charred edge + glowing ember line -->
+    <path d="M364 252 C340 258 318 278 294 294 C266 312 242 320 216 346 C194 368 168 372 128 370" fill="none" stroke="#24160e" stroke-width="15" stroke-linecap="round"/>
+    <path d="M364 252 C340 258 318 278 294 294 C266 312 242 320 216 346 C194 368 168 372 128 370" fill="none" stroke="#ff7714" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- Rising organic flame -->
+  <path d="M332 364 C282 364 258 324 274 276 C284 248 312 228 320 190 C346 215 362 248 358 280 C369 268 378 252 376 232 C398 260 404 302 384 334 C372 354 354 364 332 364 Z" fill="url(#flameOuter)"/>
+  <path d="M331 352 C304 352 290 328 300 298 C308 278 324 266 328 242 C344 260 352 286 347 308 C356 300 362 290 362 278 C372 298 373 324 360 340 C352 349 342 352 331 352 Z" fill="url(#flameInner)"/>
+  <!-- Vintage Matchbox with 3 Matches at bottom -->
+  <g transform="translate(106, 408)">
+    <rect x="48" y="6" width="116" height="46" rx="4" fill="#8b663d"/>
+    <rect x="52" y="10" width="108" height="38" rx="2" fill="#1b120b"/>
+    <!-- 3 matches -->
+    <rect x="64" y="16" width="72" height="4.5" rx="2" fill="#dfc092"/>
+    <ellipse cx="138" cy="18.2" rx="5.5" ry="3.6" fill="#b83b28"/>
+    <rect x="68" y="27" width="74" height="4.5" rx="2" fill="#dfc092"/>
+    <ellipse cx="144" cy="29.2" rx="5.5" ry="3.6" fill="#b83b28"/>
+    <rect x="62" y="38" width="70" height="4.5" rx="2" fill="#dfc092"/>
+    <ellipse cx="134" cy="40.2" rx="5.5" ry="3.6" fill="#b83b28"/>
+    <!-- Outer matchbox sleeve -->
+    <rect x="0" y="2" width="56" height="54" rx="4" fill="#752819" stroke="#caa16e" stroke-width="1.5"/>
+    <rect x="7" y="9" width="42" height="40" rx="2" fill="#bfa070"/>
+  </g>
+  <!-- Red-Phosphorus Striker Pad -->
+  <g transform="translate(288, 412)">
+    <rect x="0" y="0" width="118" height="46" rx="4" fill="#2c1c13" stroke="#9e7649" stroke-width="1.5"/>
+    <rect x="6" y="7" width="106" height="32" rx="2" fill="#5c2118"/>
+    <line x1="22" y1="24" x2="94" y2="21" stroke="#dfb08a" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+  </g>
+  <!-- Embers -->
+  <circle cx="388" cy="182" r="5.5" fill="#ffb84d"/>
+  <circle cx="352" cy="148" r="4" fill="#ffd980" opacity="0.85"/>
+  <circle cx="408" cy="222" r="3.5" fill="#ff7b29" opacity="0.8"/>
+</svg>

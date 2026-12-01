@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#0b0907" />
+  <meta name="description" content="Burn Notes — Write down worries, unsent thoughts, or secrets on antique parchment, strike a match, and burn them to ash with zero trace." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Burn Notes" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tessecos Studio" />
+  <meta property="og:title" content="Burn Notes · Write it down, burn it away" />
+  <meta property="og:description" content="Write down what weighs on you, strike a match, and watch it burn into flames, smoke, and ash. Private, offline-ready, zero trace." />
+  <meta property="og:image" content="https://tessecos.com/burn-notes/icons/icon-512.png" />
+
+  <title>Burn Notes · Write it down, burn it away</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/styles.css?v=79739c5859" />
+<!-- farland:seo --><link rel="canonical" href="https://tessecos.com/burn-notes/"><meta property="og:url" content="https://tessecos.com/burn-notes/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Burn Notes – Play Free Online · Farland"><meta name="twitter:description" content="An installable zero-trace ritual app (not a game): write down worries, unsent thoughts or secrets on weathered antique parchment, pick one of three wooden matches from the matchbox, strike it across the red-phosphorus pad, and hold the flame to the sheet to watch it char and crumble into glowing embers, smoke and ash. The burn is recorded as a video you can download at the end; it stays on your device and is never uploaded."><meta name="twitter:image" content="https://tessecos.com/og/burn-notes.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Burn Notes","alternateName":"烧纸条","description":"An installable zero-trace ritual app (not a game): write down worries, unsent thoughts or secrets on weathered antique parchment, pick one of three wooden matches from the matchbox, strike it across the red-phosphorus pad, and hold the flame to the sheet to watch it char and crumble into glowing embers, smoke and ash. The burn is recorded as a video you can download at the end; it stays on your device and is never uploaded.","url":"https://tessecos.com/burn-notes/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["en","zh-Hans"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://tessecos.com/#org","name":"Tessecos Studio","url":"https://tessecos.com/","logo":"https://tessecos.com/og/farland-icon.png","email":"tessecos@gmail.com"},"datePublished":"2026-11-28","keywords":"tool, app, notes, relax, burn, mindfulness","image":"https://tessecos.com/og/burn-notes.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tessecos Studio","item":"https://tessecos.com/"},{"@type":"ListItem","position":2,"name":"Burn Notes","item":"https://tessecos.com/burn-notes/"}]}</script><!-- /farland:seo -->
+</head>
+<body>
+  <!-- Dynamic ambient hearth & match glow -->
+  <div id="hearth-glow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Shown while the burn is being recorded (the video stays in this tab's memory) -->
+  <div class="rec-pill" id="rec-pill" hidden><span class="rec-dot" aria-hidden="true"></span><span id="rec-label">REC</span></div>
+
+  <!-- Full-viewport canvas for flames, embers, ash, smoke & 3 physical matchsticks -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Quiet Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <a href="/" class="home-link" title="Farland Home" aria-label="Farland Home">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <span class="brand-ember" aria-hidden="true"></span>
+        <h1 class="brand-title" id="brand-title">Burn Notes</h1>
+        <span class="privacy-pill" id="privacy-pill" title="Everything stays on this device and is wiped from memory once burned. The burn video is kept only in this tab until you download it or take another sheet. Nothing is ever uploaded.">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="privacy-label">Zero-Trace</span>
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="keyboard-done-btn" class="icon-btn lang-btn" hidden aria-label="Done writing">Done</button>
+
+        <button type="button" id="drawer-btn" class="icon-btn" aria-label="Folded Notes" title="Saved unburned notes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span id="drawer-count" class="badge" hidden>0</span>
+        </button>
+
+        <button type="button" id="lang-btn" class="icon-btn lang-btn" aria-label="Switch language" title="Switch language">中文</button>
+
+        <button type="button" id="settings-btn" class="icon-btn" aria-label="Settings" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="install-btn" class="icon-btn install-btn" hidden aria-label="Install app" title="Install for offline use">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="install-label" id="install-label">Install</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Note Stage -->
+    <main class="stage" id="stage">
+      <div class="note-wrapper" id="note-wrapper">
+        <!-- Procedural Antique Parchment Sheet -->
+        <article class="note-card" id="note-card">
+          <canvas id="parchment-canvas" class="parchment-canvas" aria-hidden="true"></canvas>
+
+          <div class="note-header">
+            <time id="note-date" class="note-date"></time>
+          </div>
+
+          <div class="note-body" id="note-body">
+            <!-- Default Mode: Freehand Handwriting & Sketching Canvas -->
+            <div class="draw-stage" id="draw-stage">
+              <canvas id="draw-canvas" class="draw-canvas" aria-label="Handwrite or draw on the parchment"></canvas>
+              <div class="draw-placeholder" id="draw-placeholder" aria-hidden="true">Write or draw anything with your finger or mouse…<br/><br/>Then take a match below and burn it to ash.</div>
+            </div>
+
+            <!-- Optional Mode (via Settings): Keyboard Typing -->
+            <textarea
+              id="note-input"
+              class="note-input"
+              placeholder="Write down what weighs on you — an unsent apology, a 3 AM spiral, a worry, or a secret...&#10;&#10;Take a match below, strike it, and watch it all turn to ash."
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              maxlength="3000"
+              aria-label="Note content"
+              hidden
+            ></textarea>
+          </div>
+
+          <div class="note-footer">
+            <span id="char-info" class="char-info">Write or draw freely · Gone forever once burned</span>
+            <div class="footer-actions">
+              <button type="button" id="undo-btn" class="tuck-btn" title="Undo last stroke" hidden>Undo</button>
+              <button type="button" id="clear-draw-btn" class="tuck-btn" title="Clear parchment" hidden>Clear</button>
+              <button type="button" id="tuck-btn" class="tuck-btn" title="Fold and save locally to burn later" hidden>Fold &amp; Save</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- High-DPI Paper Burning Canvas aligned precisely to note-card -->
+        <canvas id="burn-canvas" class="burn-canvas" hidden></canvas>
+      </div>
+
+      <!-- Post-Burn Quiet Release View -->
+      <section class="after-burn" id="after-burn" hidden aria-live="polite">
+        <div class="ash-emblem" aria-hidden="true"></div>
+        <p class="release-quote" id="release-quote">Gone to ashes, carried away by the wind.</p>
+        <p class="release-sub" id="release-sub">Wiped completely from memory. Nothing was saved or uploaded.</p>
+        <button type="button" id="video-btn" class="video-btn" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path>
+          </svg>
+          <span id="video-label">Download the video</span>
+        </button>
+        <p class="video-note" id="video-note" hidden></p>
+        <div class="share-slot" id="share-slot"></div>
+        <button type="button" id="new-note-btn" class="new-note-btn">
+          <span id="new-note-label">Take Another Sheet</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Matchbox (3 Matches Inside) + Separate Red-Phosphorus Striker Pad -->
+    <footer class="bottom-dock" id="bottom-dock">
+      <div class="match-station" id="match-station">
+        <div class="match-bench">
+          <!-- Left: Half-open Vintage Matchbox holding 3 Matchsticks -->
+          <div class="matchbox" id="matchbox" aria-label="Matchbox with 3 matches" title="Hold to pick up a match">
+            <div class="matchbox-sleeve">
+              <div class="sleeve-label">
+                <span class="sleeve-text" id="sleeve-text">MATCH</span>
+              </div>
+            </div>
+            <div class="matchbox-tray" id="matchbox-tray">
+              <div class="tray-inner" id="tray-inner"></div>
+            </div>
+          </div>
+
+          <!-- Right: Dedicated Red-Phosphorus Friction Striker Pad -->
+          <div class="striker-box" id="striker-box" aria-label="Red-phosphorus striker strip" title="Swipe match fast across this strip">
+            <div class="striker-wood-trim"></div>
+            <div class="striker-strip" id="striker-strip">
+              <canvas id="striker-marks" class="striker-marks"></canvas>
+              <div class="striker-guide" aria-hidden="true">
+                <span class="striker-label-watermark" id="striker-watermark">STRIKE HERE</span>
+              </div>
+            </div>
+            <div class="striker-wood-trim"></div>
+          </div>
+        </div>
+
+        <p class="match-hint" id="match-hint">Take a match from the box (3 left) and strike it fast on the right</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="settings-backdrop" id="settings-backdrop" hidden>
+    <div class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-header">
+        <h2 id="settings-title" class="drawer-title">Settings</h2>
+        <button type="button" id="settings-close" class="icon-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label" id="sound-setting-label">Fire &amp; Match Sound</span>
+          <span class="setting-desc" id="sound-setting-desc">Crackling embers, match strike &amp; paper rustle</span>
+        </div>
+        <button type="button" id="sound-toggle" class="switch-btn" role="switch" aria-checked="true">
+          <span class="switch-thumb"></span>
+        </button>
+      </div>
+
+      <div class="setting-row install-row">
+        <div class="setting-info">
+          <span class="setting-label" id="install-setting-label">Install to Home Screen</span>
+          <span class="setting-desc" id="install-setting-desc">Use Burn Notes like an app, even offline</span>
+        </div>
+        <button type="button" id="settings-install-btn" class="install-action-btn">Install</button>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-info">
+          <span class="setting-label" id="mode-setting-label">Writing Mode</span>
+          <span class="setting-desc" id="mode-setting-desc">Handwrite or sketch directly, or switch to keyboard typing</span>
+        </div>
+        <div class="mode-segmented" id="mode-segmented" role="radiogroup" aria-labelledby="mode-setting-label">
+          <button type="button" class="mode-opt active" data-mode="draw" role="radio" aria-checked="true" id="mode-draw">Draw / Write</button>
+          <button type="button" class="mode-opt" data-mode="type" role="radio" aria-checked="false" id="mode-type">Keyboard Type</button>
+        </div>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-info">
+          <span class="setting-label" id="speed-setting-label">Burn Speed</span>
+          <span class="setting-desc" id="speed-setting-desc">How quickly flames consume the parchment</span>
+        </div>
+        <div class="speed-segmented" id="speed-segmented" role="radiogroup" aria-labelledby="speed-setting-label">
+          <button type="button" class="speed-opt" data-speed="0.05" role="radio" aria-checked="false" id="speed-slow">Lingering</button>
+          <button type="button" class="speed-opt active" data-speed="0.085" role="radio" aria-checked="true" id="speed-default">Calm</button>
+          <button type="button" class="speed-opt" data-speed="0.17" role="radio" aria-checked="false" id="speed-steady">Steady</button>
+          <button type="button" class="speed-opt" data-speed="0.32" role="radio" aria-checked="false" id="speed-fast">Brisk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Unburned Slips Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+    <aside class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawer-title" class="drawer-title">Folded Notes</h2>
+          <p id="drawer-subtitle" class="drawer-subtitle">Stored only in this browser — erased forever once burned</p>
+        </div>
+        <button type="button" id="drawer-close" class="icon-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-list" id="drawer-list"></div>
+      <div class="drawer-footer" id="drawer-footer" hidden>
+        <button type="button" id="burn-all-saved-btn" class="danger-text-btn">Destroy All Saved Notes</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/assets/store.js?v=9475aa249c"></script>
+  <script src="./js/parchment.js?v=5e8063fdb4"></script>
+  <script src="./js/audio.js?v=ca68f7001b"></script>
+  <script src="./js/burner.js?v=ca40009063"></script>
+  <script src="/assets/share.js?v=2888370140"></script>
+  <script src="./js/app.js?v=3f182143d7"></script>
+</body>
+</html>

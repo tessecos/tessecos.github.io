@@ -1,0 +1,58 @@
+{
+  "id": "/burn-notes/",
+  "name": "Burn Notes · Write it down, burn it away",
+  "short_name": "Burn Notes",
+  "description": "Write down worries, unsent thoughts, or secrets on antique parchment, strike a match, and burn it to ash with zero trace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0907",
+  "theme_color": "#0b0907",
+  "lang": "en",
+  "categories": [
+    "lifestyle",
+    "utilities",
+    "health"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Write a New Note",
+      "short_name": "New Note",
+      "description": "Open a fresh parchment sheet and burn it away",
+      "url": "./?new=1",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

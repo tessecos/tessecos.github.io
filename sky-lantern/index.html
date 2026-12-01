@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>放飞孔明灯 · Sky Lanterns</title>
+  <meta name="description" content="在孔明灯上写下心愿、画上图案，划一根火柴点亮它，看它和满天的孔明灯、烟花一起飞向夜空，还能保存成视频。免费、离线可用。 Write a wish on a sky lantern, light it with a match and release it into a sky full of lanterns and fireworks.">
+  <meta name="theme-color" content="#0a0d1f">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="孔明灯">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tessecos Studio">
+  <meta property="og:title" content="放飞孔明灯 · Sky Lanterns">
+  <meta property="og:description" content="写下心愿，点亮孔明灯，让它和满天灯火、烟花一起飞走。">
+  <meta property="og:image" content="https://tessecos.com/sky-lantern/icons/icon-512.png">
+  <link rel="stylesheet" href="./css/app.css?v=38d00e3a8f">
+<!-- farland:seo --><link rel="canonical" href="https://tessecos.com/sky-lantern/"><meta property="og:url" content="https://tessecos.com/sky-lantern/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Sky Lanterns – Play Free Online · Farland"><meta name="twitter:description" content="An installable wish-making app (not a game): write a wish or draw on a paper sky lantern, strike a match to light its fuel, and watch it rise into a night sky full of lanterns and fireworks. The whole moment is recorded as a video you can download at the end."><meta name="twitter:image" content="https://tessecos.com/og/sky-lantern.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sky Lanterns","alternateName":"放飞孔明灯","description":"An installable wish-making app (not a game): write a wish or draw on a paper sky lantern, strike a match to light its fuel, and watch it rise into a night sky full of lanterns and fireworks. The whole moment is recorded as a video you can download at the end.","url":"https://tessecos.com/sky-lantern/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["en","zh-Hans"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://tessecos.com/#org","name":"Tessecos Studio","url":"https://tessecos.com/","logo":"https://tessecos.com/og/farland-icon.png","email":"tessecos@gmail.com"},"datePublished":"2026-12-01","keywords":"tool, app, wish, lantern, fireworks, relax, drawing","image":"https://tessecos.com/og/sky-lantern.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tessecos Studio","item":"https://tessecos.com/"},{"@type":"ListItem","position":2,"name":"Sky Lanterns","item":"https://tessecos.com/sky-lantern/"}]}</script><!-- /farland:seo -->
+</head>
+<body>
+  <canvas id="scene" aria-label="孔明灯"></canvas>
+
+  <header class="bar" id="bar">
+    <div class="brand">
+      <a href="/" class="home" id="homeLink" aria-label="Farland">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <img src="./icons/icon.svg" alt="" width="26" height="26">
+      <span data-i18n="title">放飞孔明灯</span>
+    </div>
+    <div class="actions">
+      <span class="rec" id="recDot" hidden><i></i><span data-i18n="rec">录制中</span></span>
+      <button type="button" class="chip" id="installBtn" hidden data-i18n="install">安装</button>
+      <button type="button" class="icon-btn" id="soundBtn"></button>
+      <button type="button" class="icon-btn txt" id="langBtn">EN</button>
+      <button type="button" class="icon-btn" id="menuBtn" aria-haspopup="dialog" aria-label="menu">
+        <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="tools" id="tools">
+    <div class="group" id="papers" role="radiogroup" aria-label="paper"></div>
+    <span class="sep"></span>
+    <div class="group" id="inks" role="radiogroup" aria-label="ink"></div>
+    <span class="sep"></span>
+    <button type="button" class="tool" id="sizeBtn" aria-label="brush size"><i class="dot"></i></button>
+    <button type="button" class="tool" id="undoBtn" aria-label="undo">
+      <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+    </button>
+    <button type="button" class="tool" id="clearBtn" aria-label="clear">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+    </button>
+  </div>
+
+  <p class="hint" id="hint"></p>
+
+  <div class="result" id="result" hidden>
+    <div class="card">
+      <p class="r-line" id="rLine"></p>
+      <p class="r-sub" id="rSub"></p>
+      <button type="button" class="btn primary" id="dlBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span id="dlLabel" data-i18n="download">下载刚才的视频</span>
+      </button>
+      <p class="r-note" id="rNote"></p>
+      <div class="share-slot" id="shareSlot"></div>
+      <button type="button" class="btn ghost" id="againBtn" data-i18n="again">再放飞一盏</button>
+    </div>
+  </div>
+
+  <div class="sheet-back" id="sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button type="button" class="icon-btn close" id="sheetClose" aria-label="close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h2 id="sheetTitle" data-i18n="title">放飞孔明灯</h2>
+      <p data-i18n="about"></p>
+      <h3 data-i18n="howTitle"></h3>
+      <ol>
+        <li data-i18n="how1"></li>
+        <li data-i18n="how2"></li>
+        <li data-i18n="how3"></li>
+        <li data-i18n="how4"></li>
+      </ol>
+      <h3 data-i18n="installTitle"></h3>
+      <p id="installText"></p>
+      <h3 data-i18n="privacyTitle"></h3>
+      <p data-i18n="privacyLong"></p>
+      <h3 data-i18n="creditsTitle"></h3>
+      <p class="credits" id="credits"></p>
+      <p class="stat" id="sheetCount"></p>
+      <a class="farland" href="/" data-i18n="farland"></a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/assets/store.js?v=9475aa249c" defer></script>
+  <script src="/assets/share.js?v=2888370140"></script>
+  <script src="./js/app.js?v=07d307a8c3"></script>
+</body>
+</html>

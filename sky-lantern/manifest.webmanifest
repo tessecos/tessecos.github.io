@@ -1,0 +1,20 @@
+{
+  "id": "/sky-lantern/",
+  "name": "放飞孔明灯 · Sky Lanterns",
+  "short_name": "孔明灯",
+  "description": "在孔明灯上写下心愿，点亮它，和满天灯火、烟花一起放飞。Write a wish on a sky lantern and release it into a sky full of lanterns and fireworks.",
+  "lang": "zh-Hans",
+  "start_url": "/sky-lantern/?source=pwa",
+  "scope": "/sky-lantern/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0d1f",
+  "theme_color": "#0a0d1f",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    { "src": "/sky-lantern/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/sky-lantern/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/sky-lantern/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/sky-lantern/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
