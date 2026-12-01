@@ -4,6 +4,9 @@
 /sky-lantern/sw.js
   Cache-Control: no-cache
 
+/ambient-breath/sw.js
+  Cache-Control: no-cache
+
 /*/manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: no-cache

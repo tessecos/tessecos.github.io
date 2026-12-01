@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ambient Breath · Guided Breathing with Calming Scenes and Sounds</title>
+  <meta name="description" content="Free breathing exercises with living scenes and ambient sound: box breathing, the physiological sigh, 4-7-8, coherent breathing and extended exhale, plus a rain, fire, water, wind, night and brown-noise mixer. No sign-up, works offline.">
+  <meta name="theme-color" content="#06080f">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ambient Breath">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tessecos Studio">
+  <meta property="og:title" content="Ambient Breath · Breathe with a living scene">
+  <meta property="og:description" content="Guided breathing synced to a campfire, a rainy window, the aurora or a moonlit lake, with a seamless ambient sound mixer. Free, no sign-up.">
+  <meta property="og:image" content="https://tessecos.com/og/ambient-breath-cover.png">
+  <link rel="stylesheet" href="./css/app.css?v=84d497f3db">
+<!-- farland:seo --><link rel="canonical" href="https://tessecos.com/ambient-breath/"><meta property="og:url" content="https://tessecos.com/ambient-breath/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ambient Breath – Guided Breathing & Ambient Sounds · Tessecos Studio"><meta name="twitter:description" content="A calm breathing app (not a game) with no sign-up: follow box breathing, the physiological sigh, 4-7-8, coherent breathing, extended exhale or your own timings while a campfire, rainy window, aurora or moonlit lake moves with every breath, with a seamless ambient sound mixer."><meta name="twitter:image" content="https://tessecos.com/og/ambient-breath-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ambient Breath","description":"A calm breathing app (not a game) with no sign-up: follow box breathing, the physiological sigh, 4-7-8, coherent breathing, extended exhale or your own timings while a campfire, rainy window, aurora or moonlit lake moves with every breath, with a seamless ambient sound mixer.","url":"https://tessecos.com/ambient-breath/","applicationCategory":"HealthApplication","operatingSystem":"Any (web browser)","inLanguage":["en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://tessecos.com/#org","name":"Tessecos Studio","url":"https://tessecos.com/","logo":"https://tessecos.com/assets/app-icon.png","email":"tessecos@gmail.com"},"datePublished":"2026-12-01","keywords":"breathing exercise, box breathing, physiological sigh, 4-7-8 breathing, coherent breathing, white noise, rain sounds, brown noise, relax, sleep, focus","image":"https://tessecos.com/og/ambient-breath-cover.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tessecos Studio","item":"https://tessecos.com/"},{"@type":"ListItem","position":2,"name":"Ambient Breath","item":"https://tessecos.com/ambient-breath/"}]}</script><!-- /farland:seo -->
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="guide" id="guide" aria-live="polite">
+    <p class="phase" id="phase"></p>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+
+  <header class="top ui" id="top">
+    <div class="brand">
+      <a class="home" href="/" aria-label="Tessecos Studio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <img src="./icons/icon.svg" alt="" width="22" height="22">
+      <span>Ambient Breath</span>
+    </div>
+    <div class="scenes" id="scenes" role="radiogroup" aria-label="Scene"></div>
+    <button type="button" class="pill mode-btn" id="modeBtn" data-panel="modePop" aria-haspopup="true" aria-expanded="false">
+      <span id="modeName">Box Breathing</span><small id="modeTag">4-4-4-4</small>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+    </button>
+  </header>
+
+  <div class="pop pop-top ui" id="modePop" hidden>
+    <h2>Breathing mode</h2>
+    <div id="modeList" role="radiogroup" aria-label="Breathing mode"></div>
+    <div class="custom" id="customBox" hidden></div>
+  </div>
+
+  <div class="pop pop-bottom ui" id="mixPop" hidden>
+    <h2>Sound mix</h2>
+    <div id="mixList"></div>
+    <div class="pop-foot">
+      <button type="button" class="link-btn" id="mixReset">Match the scene</button>
+      <span>Generated live in your browser · seamless loops</span>
+    </div>
+  </div>
+
+  <div class="pop pop-bottom ui" id="presetPop" hidden>
+    <h2>One-tap presets</h2>
+    <div id="presetList"></div>
+  </div>
+
+  <footer class="bottom ui" id="bottom">
+    <button type="button" class="tb" id="mixBtn" data-panel="mixPop" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="15" r="2"/></svg><span>Mixer</span>
+    </button>
+    <button type="button" class="tb" id="presetBtn" data-panel="presetPop" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg><span>Presets</span>
+    </button>
+    <button type="button" class="tb toggle" id="linkBtn" aria-pressed="true" title="Sound swells as you inhale and ebbs as you exhale">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3 5-2"/></svg><span>Breath sync</span>
+    </button>
+    <button type="button" class="tb toggle" id="chimeBtn" aria-pressed="false" title="A soft chime at each phase change, for breathing with eyes closed">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Chime</span>
+    </button>
+    <button type="button" class="tb toggle" id="muteBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound</span>
+    </button>
+    <button type="button" class="tb" id="shareBtn" title="Copy a link to this exact scene, breathing mode and mix">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Share</span>
+    </button>
+    <button type="button" class="tb" id="learnBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Learn</span>
+    </button>
+  </footer>
+
+  <nav class="corner ui" aria-label="More calm tools">
+    <a href="/burn-notes/">Burn Notes</a><a href="/sky-lantern/">Sky Lanterns</a>
+  </nav>
+
+  <div class="start" id="start">
+    <div class="start-card">
+      <img src="./icons/icon.svg" alt="" width="64" height="64">
+      <h1 id="startTitle">Ambient Breath</h1>
+      <p class="sub">Breathe with a living scene. Inhale as the fire rises, exhale as the lake stills, then let the sound carry you.</p>
+      <p class="recipe" id="startRecipe" hidden></p>
+      <button type="button" class="btn" id="startBtn">Tap to begin</button>
+      <p class="tiny">Headphones welcome · No account · Nothing uploaded</p>
+      <button type="button" class="link-btn" id="startLearn">How the breathing methods work</button>
+    </div>
+  </div>
+
+  <div class="sheet-back" id="learn" hidden>
+    <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="learnTitle">
+      <button type="button" class="close" id="learnClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h2 id="learnTitle">Breathing methods, explained</h2>
+      <p>Slow, steady breathing is one of the few levers you have on your own nervous system. A longer exhale nudges the body toward its "rest and digest" mode, while paced breathing gives a busy mind one simple thing to follow. Ambient Breath pairs each method with a scene that moves in time with you, so you can follow the picture instead of counting.</p>
+
+      <details open>
+        <summary>Box Breathing (4-4-4-4) · focus and steady nerves</summary>
+        <p>Breathe in for 4 seconds, hold for 4, breathe out for 4, hold for 4, and repeat. The even square rhythm is easy to remember and keeps attention anchored, which is why it is popular before exams, presentations or any moment that calls for a clear head. If the holds feel strained, try Coherent Breathing instead.</p>
+      </details>
+      <details>
+        <summary>Physiological Sigh (2+1-6) · fast relief when anxiety spikes</summary>
+        <p>Take a normal inhale through the nose, then a short second "top-up" sip of air, then a long, slow exhale through the mouth. The double inhale re-opens the small air sacs in the lungs and the long exhale helps offload carbon dioxide. One to three sighs is often enough to take the edge off a stress spike, and it is the quickest method here.</p>
+      </details>
+      <details>
+        <summary>4-7-8 Sleep · slow down before bed</summary>
+        <p>Inhale for 4 seconds, hold for 7, and exhale slowly for 8. The long hold and longer exhale slow the breath to about three cycles a minute, which many people find drowsy and settling at bedtime. Start with four rounds; if the hold feels like too much, use Extended Exhale.</p>
+      </details>
+      <details>
+        <summary>Coherent Breathing (5.5-5.5) · everyday calm</summary>
+        <p>Breathe in for 5.5 seconds and out for 5.5 seconds with no holds, about 5.5 breaths a minute. This pace is associated with higher heart-rate variability, a marker of a flexible, resilient stress response. It is the gentlest pattern here and a good place for beginners to start.</p>
+      </details>
+      <details>
+        <summary>Extended Exhale (4-6) · gentle calming</summary>
+        <p>Inhale for 4 seconds and exhale for 6. Making the out-breath longer than the in-breath is a simple, low-effort way to calm down, and a comfortable alternative to 4-7-8 if long holds feel uncomfortable.</p>
+      </details>
+      <details>
+        <summary>Custom and Ambient Only</summary>
+        <p>Custom lets you set your own inhale, hold, exhale and hold-after times in half-second steps. Ambient Only hides the guidance and lets the scene and sound run as a calm, living wallpaper for work, study or sleep.</p>
+      </details>
+
+      <h3>How to use Ambient Breath</h3>
+      <ul>
+        <li><b>Pick a scene.</b> The campfire rises, the window clears, the aurora unfurls and the lake's moonlight lengthens as you inhale, and settle again as you exhale.</li>
+        <li><b>Mix your sound.</b> Rain, fire, water, wind, night insects and brown noise each have their own volume. Every loop is seamless, and switching scenes suggests a matching mix unless you have made your own.</li>
+        <li><b>Breath sync</b> makes the whole mix swell on the inhale and ebb on the exhale, like a tide. Turn it off for steady background sound.</li>
+        <li><b>Chime</b> plays a soft tone at each phase change so you can follow with your eyes closed.</li>
+        <li><b>Presets:</b> Deep Focus, Panic Relief and Fall Asleep set the scene, method and mix in one tap.</li>
+        <li><b>Share</b> copies a link that opens your exact scene, breathing mode and mix for someone else.</li>
+        <li>The controls fade away after a few seconds; move the mouse or tap to bring them back.</li>
+      </ul>
+
+      <h3>Good to know</h3>
+      <p>Breathe gently and never force a hold. If you feel dizzy or uncomfortable, stop and breathe normally. Ambient Breath is a relaxation aid, not medical advice or treatment; if anxiety, panic or sleep problems are affecting your life, please talk to a health professional.</p>
+      <p>No account and nothing to upload: all sounds are generated in your browser, and your settings stay on this device. Install it to your home screen and it also works offline.</p>
+
+      <p class="more">More calm tools: <a href="/burn-notes/">Burn Notes</a>, write a worry and burn it, and <a href="/sky-lantern/">Sky Lanterns</a>, send a wish into the night sky.</p>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <noscript><p class="nojs">Ambient Breath needs JavaScript to draw its scenes and play sound.</p></noscript>
+
+  <script src="/assets/store.js?v=9475aa249c" defer></script>
+  <script src="./js/audio.js?v=0480c1b4c3"></script>
+  <script src="./js/scenes.js?v=218c3fb7f8"></script>
+  <script src="./js/app.js?v=1cd433e15c"></script>
+</body>
+</html>

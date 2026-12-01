@@ -1,0 +1,20 @@
+{
+  "id": "/ambient-breath/",
+  "name": "Ambient Breath",
+  "short_name": "Ambient Breath",
+  "description": "Guided breathing synced to living scenes, with a seamless ambient sound mixer. No sign-up, works offline.",
+  "lang": "en",
+  "start_url": "/ambient-breath/?source=pwa",
+  "scope": "/ambient-breath/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06080f",
+  "theme_color": "#06080f",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    { "src": "/ambient-breath/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/ambient-breath/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/ambient-breath/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/ambient-breath/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
