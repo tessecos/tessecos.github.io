@@ -67,3 +67,13 @@ body.site .brand img{border-radius:12px}
 @media(prefers-reduced-motion:reduce){.game-card,.game-card .cover img,.more::after{transition:none}}
 
 .game-card .cover.icon-cover{display:flex;align-items:center;justify-content:center}.game-card .cover.icon-cover img{width:auto;height:72%;aspect-ratio:1;border-radius:22%;object-fit:contain}
+
+/* Home: fewer repeated square icons. Logo lives in the header only; cards are identified by their cover. */
+.home .hero{grid-template-columns:1fr;padding:56px 0 8px}
+.home .hero h1{font-size:clamp(40px,7vw,72px)}
+.home .hero .lead{font-size:clamp(18px,2.2vw,22px)}
+.home .card-head{display:block}
+.game-card .cover.icon-cover{position:relative;isolation:isolate}
+.game-card .cover.icon-cover::before{content:"";position:absolute;inset:-30%;z-index:-1;background:var(--ic) center/cover;filter:blur(38px) saturate(1.4) brightness(.7);transform:scale(1.2)}
+.game-card .cover.icon-cover img{height:62%;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+@media(max-width:700px){.home .hero{padding-top:32px}}
