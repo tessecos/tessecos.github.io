@@ -4,6 +4,7 @@ Static website of Tessecos Studio (independent development team), hosted on GitH
 
 - `/` — studio homepage: hero plus one clickable card per game, each opening the game's page.
 - `/tessecos/` — Tessecos / 归序 game page (cover, features, screenshots).
+- Studio emblem: `assets/studio-emblem.png` (512px, share images and Organization `logo`) and `assets/studio-emblem-180.png` (header brand, favicon, apple-touch-icon), from `Tesseclash/assets/community/Emblem.jpeg`. Use it wherever the page stands for Tessecos Studio; `assets/app-icon.png` is only the Tessecos game icon.
 - `/privacy/`, `/support/`, `/app-ads.txt` — Tessecos / 归序 (the studio's first game). These stay at the site root.
 - `/fewest-pop/` — Fewest Pop / 最少先爆 game page, `privacy/`, `support/`.
 - Every further game gets its own folder like `/fewest-pop/`.
